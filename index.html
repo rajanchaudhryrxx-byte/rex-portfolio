@@ -253,6 +253,69 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   .status-pill{flex-wrap:wrap;justify-content:center;border-radius:16px}
   #pillLayers,.status-pill .sep-dot:nth-of-type(2){display:none}
 }
+
+/* project logos + YouTube views */
+.proj-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.proj-head .ptag{margin-bottom:0}
+.proj-logo{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.5);background:#000;flex:none}
+.yt-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.yt-card{background:linear-gradient(130deg,#1a0505,#0b0b0b 60%);border:1px solid rgba(255,0,0,.45);border-radius:18px;padding:30px 32px;position:relative;overflow:hidden}
+.yt-card::after{content:'';position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,0,.28),transparent 70%)}
+.yt-top{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:.01em;position:relative;z-index:1}
+.yt-logo{width:42px;height:auto;flex:none;filter:drop-shadow(0 6px 16px rgba(255,0,0,.45))}
+.yt-views{font-family:'Anton',sans-serif;font-size:clamp(56px,6vw,84px);line-height:1;margin-top:18px;color:#fff;position:relative;z-index:1}
+.yt-views small{font-size:.34em;color:#ff4a1f;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:760px){
+  .yt-wrap{grid-template-columns:1fr;gap:14px}
+  .yt-card{padding:24px 22px}
+  .proj-logo{width:56px;height:56px;border-radius:14px}
+}
+/* mobile polish */
+@media(max-width:760px){
+  nav{height:58px;padding:0 16px;gap:12px}
+  .nav-links{top:58px}
+  .nav-links a{padding:15px 0;font-size:16px}
+  .burger{width:44px;height:44px}
+  .arrow-btn{width:44px;height:44px}
+  .hero-inner{padding:0 20px}
+  .hero-left{padding-top:64px}
+  .hello{font-size:46px}
+  h1.name{font-size:clamp(50px,14.6vw,80px)}
+  .name-block{padding:10px 34px 10px 14px;max-width:100%}
+  .role{font-size:18px}
+  .cta-row{gap:12px}
+  .btn{min-height:50px;padding:14px 20px}
+  .social-row{gap:12px}
+  .social-row a{width:44px;height:44px}
+  .photo-side{min-height:470px;margin-top:44px}
+  .photo-panel{top:56px;bottom:30px;width:100%}
+  .photo-panel img{width:min(440px,118vw)}
+  .photo-sel{right:12%;width:66vw;top:74px;bottom:86px}
+  .tag.portrait{right:12%;top:56px}
+  .rajan-label{left:34px;bottom:52px}
+  .agent01{top:0}
+  .status-pill{bottom:40px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:10px 12px;gap:7px;font-size:12px}
+  .pill-btn{min-height:40px;padding:9px 16px}
+  .skip-btn{right:14px;bottom:118px;min-height:42px}
+  .figma-bar{font-size:10px;padding:0 10px}
+  section.block{padding:68px 20px 18px}
+  h2.sec{font-size:clamp(36px,11vw,48px)}
+  .sec-sub{font-size:15.5px}
+  .card,.track,.proj,.skill{padding:24px 20px}
+  .contact-card{padding:36px 20px}
+  .contact-btns .btn{width:100%;justify-content:center;word-break:break-all;text-align:center}
+  .timeline{padding-left:26px}
+  .tl-item::before{left:-34px}
+  footer{padding:44px 20px 96px}
+}
+@media(max-width:380px){
+  .hello{font-size:42px}
+  h1.name{font-size:13.8vw}
+  .btn{padding:13px 16px;font-size:14px}
+  .photo-side{min-height:430px}
+  .status-pill{font-size:11.5px}
+  .agent-dots{display:none}
+}
 </style>
 </head>
 <body>
@@ -334,13 +397,13 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
 
 <section class="block" id="about">
   <p class="kicker reveal">01 — About</p>
-  <h2 class="sec reveal">Seekh raha hoon,<br><span class="red">bana raha hoon.</span></h2>
-  <p class="sec-sub reveal">Main Rajan Chaudhary hoon — Ahmedabad se. Cyber Security &amp; Ethical Hacking seekh raha hoon, saath me REX naam se apps aur AI videos banata hoon. Jo seekhta hoon, use bana kar dikhata hoon.</p>
+  <h2 class="sec reveal">Learning by<br><span class="red">building.</span></h2>
+  <p class="sec-sub reveal">I am Rajan Chaudhary, based in Ahmedabad. I study Cyber Security &amp; Ethical Hacking and build apps and AI videos under the REX name. Whatever I learn, I prove it by building it.</p>
   <div class="about-grid">
     <div class="card reveal">
       <h3>Rajan Chaudhary — aka REX</h3>
-      <p>2026 me Grras IT Solutions, Ahmedabad se Cyber Security &amp; Ethical Hacking course shuru kiya. Roz class me Kali Linux commands practice karta hoon aur apni learning journey LinkedIn par post karta hoon — pehla post live hai aur sir ko bhi pasand aaya.</p>
-      <p>Course ke saath-saath main real cheezein banata hoon: REX naam ke Android apps, ek license-key admin panel, aur Hindi AI character reels. Mera rule simple hai — sirf padhna nahi, bana kar seekhna.</p>
+      <p>In 2026, I started the Cyber Security &amp; Ethical Hacking course at Grras IT Solutions, Ahmedabad. I practice Kali Linux commands in class every day and share my learning journey on LinkedIn — my first post is live and my teacher liked it.</p>
+      <p>Alongside the course, I build real things: Android apps under the REX name, a license-key admin panel, and AI character reels. My rule is simple — do not just study it, learn it by building it.</p>
       <div class="info-list">
         <div><span>Location</span><b>Ahmedabad, India</b></div>
         <div><span>Course</span><b>Cyber Security &amp; Ethical Hacking</b></div>
@@ -349,9 +412,9 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       </div>
     </div>
     <div class="tracks">
-      <div class="track reveal"><span class="num">01</span><div><h4>Cyber Security</h4><p>Kali Linux, networking aur ethical hacking ke fundamentals — lab me practice, phir LinkedIn par journey post.</p></div></div>
-      <div class="track reveal"><span class="num">02</span><div><h4>REX Apps</h4><p>Android apps aur web panels — admin panel, background recorder, friend location. Har button sach me kaam kare, yehi rule hai.</p></div></div>
-      <div class="track reveal"><span class="num">03</span><div><h4>AI Video</h4><p>Sheru Bhai style Hindi story reels aur Ranked Lives — POV stick-figure stories ka YouTube channel.</p></div></div>
+      <div class="track reveal"><span class="num">01</span><div><h4>Cyber Security</h4><p>Kali Linux, networking and ethical hacking fundamentals — practiced in the lab, then shared as LinkedIn journey posts.</p></div></div>
+      <div class="track reveal"><span class="num">02</span><div><h4>REX Apps</h4><p>Android apps and web panels — an admin panel, a background recorder and friend location. Every button must actually work; that is the rule.</p></div></div>
+      <div class="track reveal"><span class="num">03</span><div><h4>AI Video</h4><p>Sheru-style AI story reels and Ranked Lives — a YouTube channel of POV stick-figure stories.</p></div></div>
     </div>
   </div>
 </section>
@@ -359,21 +422,31 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
 <section class="block" id="projects">
   <p class="kicker reveal">02 — Projects</p>
   <h2 class="sec reveal">Real <span class="outline">Projects</span></h2>
-  <p class="sec-sub reveal">Jo banaya hai, wahi dikhaya hai — koi fake stats nahi. Ye 6 projects sach me bane hain.</p>
+  <p class="sec-sub reveal">Only real work is shown here — no fake stats. These six projects are actually built.</p>
   <div class="proj-grid">
-    <article class="proj reveal"><span class="ptag">Web Panel</span><h3>REX Admin Panel</h3><p>License-key management panel — key generator, audit logs aur dark + gold premium UI. Apps ko API se validate karne ke liye ready.</p></article>
-    <article class="proj reveal"><span class="ptag">Android App</span><h3>REX BVR App</h3><p>Background video recorder app — ads removed, custom boot animation aur REX branding ke saath.</p></article>
-    <article class="proj reveal"><span class="ptag">Android App</span><h3>REX Friend Location</h3><p>Consent-based live GPS sharing — real map, QR pairing aur Hindi/English dono language support.</p></article>
-    <article class="proj reveal"><span class="ptag">YouTube</span><h3>Ranked Lives</h3><p>POV underworld stick-figure stories ka channel — dark/neon style, har video ek nayi zindagi ki kahani.</p></article>
-    <article class="proj reveal"><span class="ptag">AI Video</span><h3>AI Character Reels</h3><p>Sheru Bhai aur Dogesh Bhai style Hindi story reels — strong hook, emotional payoff, fast pacing.</p></article>
-    <article class="proj reveal"><span class="ptag">Journey</span><h3>LinkedIn Learning Journey</h3><p>Class ke commands ki roz ki journey — photos ko PDF carousel bana kar LinkedIn par post karta hoon.</p></article>
+    <article class="proj reveal"><div class="proj-head"><img class="proj-logo" src="data:image/webp;base64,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" alt="REX Admin Panel logo" width="64" height="64"><span class="ptag">Web Panel</span></div><h3>REX Admin Panel</h3><p>A license-key management panel with a key generator, audit logs and a dark + gold premium UI. Ready to validate apps through an API.</p></article>
+    <article class="proj reveal"><div class="proj-head"><img class="proj-logo" src="data:image/webp;base64,UklGRi4dAABXRUJQVlA4ICIdAADQWQCdASrAAMAAPmEqkUWkIqGkKrqrEIAMCWYDsB5kvfr0wMes/pnpA17/GfkL2O95fX3l1dH+dX/I+qL+w/5v2A/1k86T1X/uR6hf2Z/af3oP8N+w3ut/1PqAf3L/i9Zx6B37Q+mv+5/wif2H/ffuj7VH/59gDfXlCfBnyC+9NAzF/2E/5voN/LfxR/F/xHoz/rfCf44f4PqC/lv9F/zf24eqjs8QCfov9c/1n929cX6HzU/jP8v7AH60f7/7U+eg9F9gX9Bfsz7B//X/mv9n+4nuG+kP/N/oP9H8h384/tX/J/w/tpf//3U/t3/8/eB/dBhSDgugkyTLYvH8c7PTH5p6e2qbpUtpavVt5myw85iIwvYAMI/hjdOELHhZLJkLHurKDn+7gMFkx7kBg2Y8QNQnLgO3oGA3kCf3////hSCagpQL7rnHmKht3XWHmt+a1AnAutN7c10aIgS9wweMsSVdkGBKf/Np0JJ6TNAm0iq3ZquwIkUUbdnlExCJOFDZZzROM+RmvUBpc1uI1q9tODtw1c4skhfIIvzxgXmxvyhxG7ZREh0WbOu9a/SpZ5JIAstqa9alPF3qelrhMZZDao/9L/4bepAiSCEidAmqWFgnwcIWg+BeJ0FYjixHJDuezDmnrBxRBwr1cJjnpDl9Gpg/C1XNbq9X7iEKK9ImbaI44HUgqCcPthlmG3/AFIESsLFSIaAb5c7PYWskf3TMpGwUrxVso9EXgQb4RVGHTS5ncaHJEiMcfB07Mu1cIjQtQ25y/nSRBsJzS908CzKfVMQe8nK0cZAEa+KzslEq2xS/Im/rvHY51YneRodmcgweaAPwvUM3bTXSDHqhecLmh1jbmM53IEZfhbSJvviUW8pH3/L58z+rXB4k//yqo5Z/NTzXjS4zDnkjJp6c3XA7Nlv9xThkPRaCCTtXNw1dInEcKU4Jp8gdaKChVfedLzXkfDhBEYmAAP7/+Qkqr3sI56zZ8fhOx9vhjQtq7h/H8tLXvNh/j4gIIIE9+m7soNkkdyx7gjz7ffEHIUHkXQ5qIHUC89kQcqtPVQkxfT+Q3XhWeGP/yChmhJ11Xi5wbXlY1akh6AHfucW+DOyKcMUpbUctduY2j8wZKJ2jTODWGBSAdlg6ltP7+M1xo3MKucFNen/JTrFXpzS+sLFb/2g960NY99TXoaM5hKWpBLlIBvGLOKOHTF48hYSnzHr4ReUn5LZPR6DQ+LNhmnwNQMV2KK5FrmHEiQaUumuF7exaYzEIdMii5wTCRxTZGfi77TMXkRym91bPPGK1zR2qgyys9Fk1BKf+XkOk/QzmSbEMo41cV7rWO2GOMBKh8NG5i+E5bShumRLyQDacm9LbdQH450dI5JEaZ/5QH+Hm8EcuiQD9cFbSAClERD3Kg4wZoED//cI+ViZ/8KRh5NK+QCFSAPEV69WXz6X8ukSAcoraH3EU/JVLn+xnbOOtR4xbqLEdulo7A5bvOwWlLqK+nCIGvTjep35AD5DehOgchrQqOElrzN0c5ANVr8Z8lhT2fCcaLIYUZZdYVYFp7K5kN6Kei7URhzLKKxTrjB9wPK5CySjJcOxiqf1aItY4KHAk9Z/+9mHryxWhpHECgM4gQv+MeHMavnGkl816e/c9pZjTZP8R1DC20u3HTml1zqmbxSnX7GWCKIqq0P6X611cBvd4P63Ah5jFzm2FJkzyG8am3g0TIsEzAF+EmTyZHAlksz/tK3SNSoRlB1Uk16UzVAAhXqKp6WE5OlKRcWcmBpBrQFACm45snC24FSybn2INLhWCK5+zr9vVRcjyqZ9QXzlpZrDNQTOv7A3LtuR59P+3DBsOBvId03HlK86s96wRRNEjraCaIJkDyVQjk9WRgv+7z4QX7QrPR1aCqqhb3BRdBueLlCivExZkw7VyWIqYXz0yq7SiZ6Tdb3R0l/FsMdQW7AjDv9vsVyxoz4QfuFgVKQC3QGV06KG0dZOgOTUrQkDpVE36bn588tQuhCZxEY/IZv4JfdvHEPsqukW8sR0ObJFl/UbGppBDFkaLhZT85DaLMT45AQMl7H3Uw9CAa2UCyPbohcby/Zpoy/igqPf2LeDxs2Au3JiV0RLaN1KKwbuteb25Kqy9Usz9cOAeaIPy7loFgGyjFJNQVD7lXuN9Pwro0crxIRbDKTtA2Lm12OkfpiICGqueWOsByhz4JB83c++7pXiVtu/+G09PyUrESbkrAV0jPCxuXW9upP1RieVi1gDjK4xlppT60PdV2ydfwd98gSViOQzGZb77spFnz5D2f1KAjSTR/gtUx52y9uFY4AbPYRIucxjwJIfkq4hRpf1ddLnQJd70HrYQuG0+7eSmPnWjDU4iyUCLlXDzXUDxegv4PG68+urlT9RFKl1wgyCfUGPjJtQspVTC9oqQYIOMMHoO6dnE0+FgzNI6YnVcmoIaUN+bRtKe+3i2ZgJr0ws8Ua/qdThVCx0azcu0762hJkvkwuMAxoY/4olPn9YvXHl04twb5R/JrO4SpKKgsqTH0CMpAu4ZkPfosahWSAD7VOhtsYhJOJq70YmUxt7BJ5ROQmyLz/8LxJqOVFM8YfzlxDo+FGpTFwea2lmRs+Pkyy/Hs9Serq7m7job39iuWM6B1pdWF5DN/mE2mrTz+aI5lNWYPoFc2Eq74S6YIJW3JJITeOJHhR37ZAQB+Nm/Ej20WHN+LqVsmhtajTO8iT+9WVsx5mVACYXNOcsimtTj00W9YmFpUyoqBfANOR3n0yYJCjyF+m4HhooF4lWZzUKMtAnFEkVAUSzLuziQcR/hQ1hQbBOg6emZORnQf4G05Vku7F6ggsmQwPAKIauGtaN7lawcyWU6eHNQNT8lKeW2mvN976ITo2anI8y53IDO+ZToDgub7hxbORpEUWIPeKBZa+E8vYoz+MVbpSTyw42YttJFiIzwpO7z+J0V1nl09SRshEIu8DkWaYD/WHs/LoTlGFpZCyW8UUUrGrDprClX31522KrZPDGuDG7CueGfspkehEkudDSY6o6qZt3ZwipN63vrH1KBbycV7QwwoSEr+4IWxivJvy2ZKAuOMb6XFIvet1PmneZzYobwaNX81l7E08lJoy+SGGzy1olt8TZ6wELvK0NPhlPYCmaEpafCm2EIhD6zG3IPsrxZ1cdcTEmkV7EXgRLVZl+E7O0EH1qlQUWG2fKIk02JMtyl3eg9Rqe7u0v8CXw36000ihHA4MDnQ8r5k3qZDCHeRrmAEKbrrQl9n3yRUjUGbqjf8kJwRPmvYFjQsOR9+bMl+NUlCc9tihe2TnW1L1cBsHtbOPI1EAJ0sGN9ylAgn52tAZEgM4CgYcxvLsS0Q+wle5dd8zml2chJ76n6h++jERo3+rsJwSxYo+B1OpLDSIKV5wB/dkKz4pQKupytWB1PZmH9jzQNtWGrs1wdaqyS3AGxmgYRW3RdZn+Gp3X576zlffenAA2uCe3O7ANZauwLvTRWOml6J25PzRRIyFT6sPEWyGFfFk9QmVN3jd3Z13wA6FwBVHq2l6UX2SYFlJvt4B9JNbXYu1wAbPctoYlujbLQP+d7VU9NeurgMtuPsPFyW+WHFYb3lkPqvJjejZNSVoq2UFyxCw/jQIIKB9fTRsYK48Qv7N/Nveq/WSGkS7lzfwqsGFBFWaLRl8f0a+I1TLd4HCGn6dEv1O7o3g7SSoEZz6oRnAfGVGjamiJoOadRYdrtodg3PiTX95EmdpfkvYZfmI1yPuf4uVf2d+2t/7poYBO0rlV5LAqBfDeU7gbUdY6shN2CKjjxHbHMn1LqttKaT9a44M9bJdYINwEOcnPv/YFrpvVXWdFLqsXvVXIooQtwrlrdxrIaKqDjSwVB4/erwU1+7/eSloKMh/mqK9JBnVPY3RaJRvii5rftEHpAbV/KnWFA2n3cJVQqCFTx0MKryadw2a5Mo7BmxadFouzd8mx9G54eNuN0yfRiCt6o9j/x/rIdNqAIWil9AWQyzt21mf4YQglq0coPxCsdPyDaoN4vt8xED/OFd+iE9kfh8vtCEj0ihU/66xaZKUgb/IWacquJ1VETKtGvnV2wPklbh1E47GUP+yzXSrjX1as5SpNT0WHK4xUR+VIU0+vl03nqEnXSs96Zwazn8fPrW/2Zdl2kBtQzTTxFRTE9kxm+BmXFxyCu62O46P7n35ZvPIygRiZF5qMZTTk5ZPGP3+hmf04GhtmlYhVA3/tfRIYPggdgM/q+V922sGuXepLxPH3lQ24RawOE/wgPCgxYlVPyFDubTrt69PYSY4I1O30Xx8KNEne0N/NQJ01/L7niQZLZj5gg4xo8yTCtCd0IZCIvLguDr/7GxVRI3FK8Kcu9+X08AiJtaKlVB6AxGpeVax0mj7KLrIBajgVs5DCP1KKG7EdI/48F6p5DObnJfh+8xdZ4+aGZFMtGsZnpSiJWTMeXWTjQW0wya2ihuLMoztalRjyvKtztxXJLwx6plunEsBSAJqbXNDmFtYiSbhg41NkyyWvbwjyyAj9QuP+O3/uuYUQyzme51lJNlfpRD2YKqj4Q8V/27ZqOYRhJWWGJAi1LXqKM7Rb59lNg5sjHl85lYO0p1j+hBD/WAEnKmFqpXjrwSnlRj8YGGYbsVdHocz8M/6OGtzRperfV6eirP+X2KIzv6mUZI8gVOQu21IGkeLAYNH+HorTRug5lKqNSjFEg18BFxxlnthAGC53ZvQw7u3JxhRtU0XAKEXsGUvoK7Fu1IASs4z/Yn1asIKjtnlH5eQJs0sXldPEgItUap1bu1BnlSmXmxaLJjErNZXuNJNK/vLTB6yANY/TEAziZwdh3R6fdcU5kFqDM2hbktzntUrT9Kpnu7t8pYd8tWfFE6NudZloh7e8ryILLv1cuWWB7q9XDHtAKgiZoT8ZN4TE+yYTxVj3ixMED0YLNI34Pko3aLyfiuIUWT1wF9CG3o99asOsvdrRkS6zTAPOrStYFP4NOUr+6//FcLRkghuAGtuYAoxxX0m67JBE/3tzp8pOViZBl/75fwNs2YkE25BZTQHRCj9f5VODh/4nqucynJ+Pj87Y91f2k2hCokA30dA8Pm4nqBwZU7/iLN87euPSPOD35lr1JdUPckjCKdDPQxEJ0v2osPDXD6/zsxviCMsisnWGUS4QSNfLv3Dd4rX9+AykGOPdNYEfpxcj9RuB6DSfkxx1RjyadsH9Wy1YqOpKivtAXC7JXLil6nxNI3FUxbPaGOoSNV4rDGZTJXKUd/eIMv7VEPbi2wYCS+YlpFBv5bF4Ai6mwWZCAOulwcvbiw7ouFnGv4pcbS8WU0jeDrppvMgOF50XFtaR5mVdAYOeUlqKRkQQ2lQaP8lIhhs48G30Mw0pBtm3RlxgcNmlP4L/lEbU9xMQwnf2bgD9pwkPLdMcp4pu8piDS2Dx6OP4Mldd6nxhjOFt+erbGRvr4LXEFkIfqQFtd+TvLP1f1gJF1zINmDlNxP4fdlHXSbOrHk1+/wRNBGgYVhPGR90CQ0/DX6tSO5VtfdsUq9nUxsdu7Vp9jNCBfsM6TfCt93NDJwrHAk9+N11v07D0fjIEv0TGPDAfd6V4LoWQb2SNiD4ezYadlUjgqukEH1Ypkc99l+NTS4kJ6NjYVt8xwt9+g4IzTv4f8cXm8H8d8Zmo8yToJnEhB12MEn823KvWpt5d+s89wcOQR+OYTR+JWQOZyTyUsJeHFQxjFxay4hoQg/walmyx2cj0CeQtZaUugj27+9WYBAeKo016iXCDKM7ZBC+J2d/hgIeqwEfqkTwVdzwsDyVT45VS+nvqkHWON7+kKX15CNRbWqPB95Gm/u064d68alSai2si4vkwJr39d8IBDvy30TCbHIMqEJlTtch/Lir7StHjIAufrcSktQ6vdnSO70A0UMFg59VNrB05YH+6AsMFkbyWT/IRor6LZvgMUJXV0x4l5F692Mk+WXtB8I6YZvILixrE6a365ro9OoiilBl5tFk0AD38GrjcVvmBhQOuUbsx5HiyAOPKK3LT5mbKu3VLF1JJcnv5c11vKiYeVfKbK/NJDe0WZyMceQvs+PXP6u9VUyMc9QoHX85HwFX+6tZIId1yA3m6ZW2LRcPOmcRPfJLtj7hyEsW4Nst8v4Wah64KrQOd/wLbXZRD7NHiSs3VweyTQeS6LOC+tlRVgJIZ1VOkNnnzkQrnF8/gBeQVjvuOZRnNfS3F5CXypJFzI5AzXnLmjENa0vF09wwlWNzc5qSw367Ad85d5CEid1/0K8kPgOf/3UZfGDS5zYb6X+JqwLQPi4yCCfZOrr/xi1Ytu7bnXSib8eDPFuklItcZ1PVC/mV1yyWN5DEUHnFaYlGU3mxRPb7NJgx/HxvqUWw//lPyNRv/wojr+ejZRJoVLvgS1yr7/5AbtsqIW1D6uqwYkpbFQwTpY3C8nQz1U4fuv/5X5fUOwTmLZz1M1zPOVcDOwqConYmG2NOk7sLrkAlM1s9RFSQQwxztac3KhaoUlLfX4GaUMwNYhfCH/2+nWxi+ikmWgfykTUtU4OmTPnJ19vvDpVRajteojD6/k8CANAeVai8yW5B+tA1rFLqsEnuO84Da2WV6hBC/VW5TXqRYwULqYoQKjTicnVhj/WJDcnp9twUsDhHdeLwqkn+fEVkZrjgWw5vmxs4P9HbI+EgZPt/mSHq3LzqVTJ0UQeG2hal81E6Kqkz9zp6uhstKqLJsnqSKitKC981ucx30/oUZmYYI+lDxgx2BU3QPMj2TS+tw9TklWGWPF0YBbfPNuVg/Ib0zphgrFiL/fERa0VNofkIzkdlr0Mi7gH8vzv1gIOEI89Oy33srrNnF6lqVFpPvOeaD8xoUD7lTyYciPxBfoxE4M0cPKBIEC5RtKMFMUj+rEbSFbOwSKqPp3UfCqGyEiMzX+kxVcPFXDj8uKqNgOwO/0FdCe4ONqRjxGRnsBEQsb63BpPCJLtB98S7q3tVbCPS5Bgwcsa6Up5r/EaBozlagfwdHqj2cpWxX/J9jTrF6ucvPzSlf6NnpSMeIfNyFdQSyusgE6/JqkDqLuUL0CwT75li+l4w40aqOe8LWUacY1zgipuvRvl/Hvg6jcfuHYwvQlyb3YyovZWz9obnAprfzDQNQEaj50Qldh2pKaKgYZut7GkMVUlCtIAgMR4cpQR4csi9TELQMzdR9UzNIYyE4kqgxNc5DXopuwyKk/FHrwxDI9LfSMLBiIXYM6foJH5+Uq6E2jMyUNTWMUph6+CzFESAp48DL8hA3qQSup4WLi68UbZGTr4/6PzvqkHgu65L1M6c841EZrxQkwOHCYdzsVS6ulsyjhez4tGohkM4WxHaVMRfcpSrbG1No3NyBXc/vsBWj1+cuUuHom0nTRsfXEBzarasxgLz6sdMGdDJtcQxsEtoGNZ3CThIbQXN7NKwgpq9CyQvKuGvviciAkZ6ix9G5aM2K/uA2/bzlVuNIP4nYDSGhnfi686cxNOxJsVK+JFdiA5Z08raGNyEdzXz/V8U+ObPixzYUc8V7zteCa5wy1F/cmZ9ePhe1T/EU+9x7vtQ7wmKgrBDr2zh08V2kvteb7p6YPMtQGExmsQTfFn2XkOVPlYP4dTWRZqOmWiv2wr3beqjN2O6tKNkamchcXZEnG1TzPjOm1GkHyiJOpROY2pVyS90V1ffywDodaePgtyNpUfYLhkiDsAvjwzhFSbk+xESJwYeOHcBFWtG9qw9mAkVivK201ZviStxDoSSvVmZb3qbWCKsIbEvGl8F20dgNOo4E1d55YGfExQkz4EiKMpOT3vq9p2xfLYG+NOjQIccmndJMg/ndMnGP0+MfMzqlf/60pYwOjDb+8Mt9a8qgvaFrd8ZD7tkjFYclDFCWOO3ALEMaGA13VAflc9sYyHKgeRa4/RGukDL7rtGmjrNyGRpJa1oHrwH42H9ebNGKUZnsUvnUrMbuw5YEUhdPDhwM1SjuvFIoOu1KFJvLa+2FpZZb5qUFGVjb1QLLqTo0ez1waETv+NkoZFahCVBlTvTaVA5xlnvT2h63EuofTI3bZeMO6T+jNYvSKlsrfMGXpYf5ih2IDID1BVEtLm3Jjnp/K2y4mO3JcCKVm1UDQFZbt11TgQo6ywde3s/0i6HU8lCTE191QDDy1C93Mc2vxhOfSvHyPUgTijDhUwGu1yDhhAoX+Nk+Hodm7QZhL7CHzrkRLSgFmL40d7HWFXQvyi919jHHo/rcPn/mLxdothtJoyM9QztKrSgR9t58zanA5pDHUbnjh4ckECRaHSx/hylxWGO3EYUVZF0bWBio5SXZ+Y633A/5/kx/ltpIkDfqY6i8LpaDMnqKPrr/KlObAztSnA+lzwldh/+Ib+QkmVfG0y9r4Lf1xmri5TiZT/WiOKEwaC3/1W4NOw12TgffCb6KZCakgtm3056ZV2rZePKZdXdj38jYI0HA8/HsYJFtEB8NKLi+eMhb8L7kpSfY/iJQ5yXIxLrQmCeWqJOG34Ckay4uO+sYronIqJds2QMxIY/CeH780UaLR3NtU9J7tMX5uVKJY0DWwZe2OimEp4G8nYkpdBaaYfuCvJZpoX1Htl6nflRueYhI7r39pQ4x9R0vIo7Gr17Rh7wmxWoaC6nAorogquXbNvsfw3MxbQo/wrmoUNt36tUSmXbmKlDVvNbw3B1IXP0LyihNiTBFmgrI7EsFFF9FWrrKHABVZ5U7CNk9c66dF49iieyjpHAyY1A1ETJ4XZvLBtWJ0vdV+89/b7f42Ma5AEVy6tRb9XBci15M53sM5y9KJk/heSu2Yf+0g2zuwpWh71GQTHy9k8Ll+JpcZ1huxz9t0NCzxqenTbEvYwUl0CZ7Wgq+JZQbPE8ZUNErpCGBIejD777036w9CNRArWh325TAQP6ywBy7+TZpUsKtqC3a8ePyZGLU/+QSbQiss5Tc/g+9WzET5FDlOdBBsivM3cPrXznU2oY34hYYEY25VoW/A8vc9LIz9NyZYLePLc3VCb7bs0k0G8t2ptnfGq8QRwiT7QKYuGj1JVScCf30R1fNOVrFwMHwaBd9j8rooutSSeVvFXyB4nfDY3Tn1sQ2nb64w/TK55NBZfgBeEXebqcLWshOXJb6Ag7ct7/Cff+1UakNS3JFzFdp5uabJ0Y5A/xr8OQa4Gw2P5Xx7tqP7X03dQekL1ALAfNRnrZlXgVXSeGY0ZUz/Fc3yxMCV80038UFN9kFRM1EYk4QiX2xdd7BFOlXw6S0rWN01GecG22mOgl74cn7VYS5y9PUw7FZ7tM+nXB0LLRSDSsJErNdecoYJ8MeB1VXSOiica/7ETc590Cfi7KWvLo1O4blsAXtYN7gGeUhO8OjN8+uQeNDzeb8j8DtNElFiaYyVD2S6R1zSl2z2D43YDDncJ4VBfZjFf4/6Sg7BsF8aAd2BSUHs+2lcZpcNbdFcR62b7H+W7pgoJ1j0e+EJl80COppHO2kAw45fZVVomgBMobzfkuekpNvZ8juyD1YYOTkBVdty5yeBbk3K73yemocxani2//CFWnUJsiColTsEoCryGSQ1y5lZDXVuIIyurwBdR2UepL2UJNm6f6XXCL5yLHJXwPJwhF37tj8wGQHVP97xlVt3aI2KU7h0pFIsnJ3t89dPma0axUqomBKW7Bmz28IsCFjDO3c3uBdsqTNIvbAHKGWhZR75JmnRRPuaOV5tzPJ4jOYS2El+Yfs7XakF2vqoWc+qvGon2/E/5m6JZthnqrnivsjlNY0wbSA+MUPI/gnC8yq1jvs5wGVv1JZZFa/0/O2XlOgBy271DsehPgmfO5X0fkFgbf91/DjJfZw5bYP6LQ6d8phrMhgc8CToz9hj/L9LIp6gnBok9bF+gatJEGF2WqB0Hvqsb1/9esJP20SJ7aATFjOZm5/ExMssWg8wDDdEuHvriVf+raiGHIccDFPBK5WlFSLDFFpP3eaeyiRcAYoAAAA=" alt="REX BVR App logo" width="64" height="64"><span class="ptag">Android App</span></div><h3>REX BVR App</h3><p>A background video recorder app with ads removed, a custom boot animation and REX branding.</p></article>
+    <article class="proj reveal"><div class="proj-head"><img class="proj-logo" src="data:image/webp;base64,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" alt="REX Friend Location logo" width="64" height="64"><span class="ptag">Android App</span></div><h3>REX Friend Location</h3><p>Consent-based live GPS sharing with a real map, QR pairing and dual language support.</p></article>
+    <article class="proj reveal"><span class="ptag">YouTube</span><h3>Ranked Lives</h3><p>A channel of POV underworld stick-figure stories in a dark neon style — every video tells a new life story.</p></article>
+    <article class="proj reveal"><span class="ptag">AI Video</span><h3>AI Character Reels</h3><p>Sheru and Dogesh style AI story reels — a strong hook, an emotional payoff and fast pacing.</p></article>
+    <article class="proj reveal"><span class="ptag">Journey</span><h3>LinkedIn Learning Journey</h3><p>A daily journey of class commands — photos turned into PDF carousels and posted on LinkedIn.</p></article>
+  </div>
+  <div class="yt-wrap reveal">
+    <div class="yt-card">
+      <div class="yt-top"><svg class="yt-logo" viewBox="0 0 28.57 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14.3 0 14.3 0S5.9 0 3.7.6A3.5 3.5 0 0 0 1.2 3.1 36.6 36.6 0 0 0 0 10a36.6 36.6 0 0 0 1.2 6.9 3.5 3.5 0 0 0 2.5 2.5c2.2.6 10.6.6 10.6.6s8.4 0 10.6-.6a3.5 3.5 0 0 0 2.5-2.5A36.6 36.6 0 0 0 28.57 10 36.6 36.6 0 0 0 27.4 3.1z"/><path fill="#fff" d="M11.4 14.3V5.7L18.9 10z"/></svg><span>YouTube Channel</span></div>
+      <div class="yt-views"><span class="yt-num" data-count="80">80</span>K+ <small>Views</small></div>
+    </div>
+    <div class="yt-card">
+      <div class="yt-top"><svg class="yt-logo" viewBox="0 0 28.57 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14.3 0 14.3 0S5.9 0 3.7.6A3.5 3.5 0 0 0 1.2 3.1 36.6 36.6 0 0 0 0 10a36.6 36.6 0 0 0 1.2 6.9 3.5 3.5 0 0 0 2.5 2.5c2.2.6 10.6.6 10.6.6s8.4 0 10.6-.6a3.5 3.5 0 0 0 2.5-2.5A36.6 36.6 0 0 0 28.57 10 36.6 36.6 0 0 0 27.4 3.1z"/><path fill="#fff" d="M11.4 14.3V5.7L18.9 10z"/></svg><span>YouTube Channel</span></div>
+      <div class="yt-views"><span class="yt-num" data-count="100">100</span>K+ <small>Views</small></div>
+    </div>
   </div>
 </section>
 
 <section class="block" id="skills">
   <p class="kicker reveal">03 — Skills</p>
   <h2 class="sec reveal">Skills <span class="red">&amp; Tools</span></h2>
-  <p class="sec-sub reveal">Jo seekh raha hoon aur jo bana raha hoon — honest labels ke saath.</p>
+  <p class="sec-sub reveal">What I am learning and what I am building — with honest labels.</p>
   <div class="skill-grid">
     <div class="skill reveal"><h3>Kali Linux</h3><span class="lvl">Practicing</span><div class="bar" style="--w:65%"><i></i></div></div>
     <div class="skill reveal"><h3>Linux Commands</h3><span class="lvl">Practicing</span><div class="bar" style="--w:70%"><i></i></div></div>
@@ -390,11 +463,11 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   <p class="kicker reveal">04 — Journey</p>
   <h2 class="sec reveal">The Journey <span class="outline">2026</span></h2>
   <div class="timeline">
-    <div class="tl-item reveal"><span class="when">2026 — Shuruaat</span><h3>Cyber Security course shuru</h3><p>Grras IT Solutions, Ahmedabad me Cyber Security &amp; Ethical Hacking course join kiya.</p></div>
-    <div class="tl-item reveal"><span class="when">Practice</span><h3>Kali Linux commands</h3><p>Roz class me commands practice — terminal hi mera pehla playground bana.</p></div>
-    <div class="tl-item reveal"><span class="when">LinkedIn</span><h3>Pehla journey post live</h3><p>Kali Linux journey ka PDF carousel LinkedIn par post kiya — sir ne kaha, badhiya hai.</p></div>
-    <div class="tl-item reveal"><span class="when">REX</span><h3>Apps banana shuru</h3><p>REX Admin Panel, BVR app aur Friend Location — ek ke baad ek real projects.</p></div>
-    <div class="tl-item reveal"><span class="when">YouTube</span><h3>Ranked Lives launch</h3><p>POV stick-figure stories ka channel shuru — pehli video live.</p></div>
+    <div class="tl-item reveal"><span class="when">2026 — The Start</span><h3>Cyber Security course begins</h3><p>Joined the Cyber Security &amp; Ethical Hacking course at Grras IT Solutions, Ahmedabad.</p></div>
+    <div class="tl-item reveal"><span class="when">Practice</span><h3>Kali Linux commands</h3><p>Daily command practice in class — the terminal became my first playground.</p></div>
+    <div class="tl-item reveal"><span class="when">LinkedIn</span><h3>First journey post live</h3><p>Posted the Kali Linux journey as a PDF carousel on LinkedIn — my teacher said it was great.</p></div>
+    <div class="tl-item reveal"><span class="when">REX</span><h3>Started building apps</h3><p>REX Admin Panel, the BVR app and Friend Location — real projects, one after another.</p></div>
+    <div class="tl-item reveal"><span class="when">YouTube</span><h3>Ranked Lives launch</h3><p>Launched the POV stick-figure stories channel — the first video is live.</p></div>
   </div>
 </section>
 
@@ -402,8 +475,8 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   <p class="kicker reveal">05 — Contact</p>
   <h2 class="sec reveal">Let's Build <span class="red">Something</span></h2>
   <div class="contact-card reveal">
-    <h3>Kaam ki baat karte hain</h3>
-    <p>Internship, project ya collaboration — LinkedIn par connect karo ya email karo. Main seekhne ke liye hamesha ready hoon.</p>
+    <h3>Let’s talk work</h3>
+    <p>For an internship, a project or a collaboration — connect on LinkedIn or send an email. I am always ready to learn.</p>
     <div class="contact-btns">
       <a class="btn red" href="https://www.linkedin.com/in/rajan-chaudhary-19493a456/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn dark" href="https://github.com/rajanchaudhryrxx-byte" target="_blank" rel="noopener">GitHub ↗</a>
@@ -446,6 +519,14 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   function observeReveals(){document.querySelectorAll('.reveal,.skill').forEach(function(el){io.observe(el)})}
   observeReveals();
 
+  /* YouTube views count-up */
+  var ytIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;ytIO.unobserve(e.target);
+    var el=e.target,target=+el.getAttribute('data-count'),t0=performance.now();
+    (function tick(now){var p=Math.min(1,(now-t0)/1400);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+  })},{threshold:.4});
+  document.querySelectorAll('.yt-num').forEach(function(el){ytIO.observe(el)});
+
   var pillAgents=document.getElementById('pillAgents'),pillLayers=document.getElementById('pillLayers'),
       pillState=document.getElementById('pillState'),pillDot=document.getElementById('pillDot'),
       pillSegs=document.getElementById('pillSegs'),pillBtns=document.getElementById('pillBtns'),
@@ -474,17 +555,17 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   if(reduced||noIntro){finishPill();return}
 
   /* ================= AGENT WORK ENGINE =================
-     Har agent ko ek specific kaam milta hai. Koi random
-     waypoint nahi — cursor hamesha apne element par hota hai:
-     type karte waqt caret ke paas, drag karte waqt element ke
-     kinare par, resize karte waqt handle par. */
+     Every agent gets one specific job. No random waypoints —
+     the cursor is always on its element: beside the caret
+     while typing, on the edge while dragging, on the handle
+     while resizing. */
   var COLORS=['#22d3ee','#ffc21f','#a855f7','#ff5da2','#2ee66b','#ff7a1a','#4d8dff','#f43a12'];
   var gen=0;               // cancellation token (skip/replay)
   var agents={};           // num -> agent object
-  var spawned=0;           // kitne unique agents kaam par aaye
+  var spawned=0;           // unique agents that have worked
   var layersEarned=0,layersShown=0;
   var touring=false,tourCancelled=false;
-  var S=1;                 // time scale (mobile par chhota)
+  var S=1;                 // time scale (shorter on mobile)
 
   function Cancelled(){}
   function check(g){if(g!==gen)throw new Cancelled()}
@@ -508,7 +589,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   function clampX(x){return Math.max(6,Math.min(innerWidth-40,x))}
   function clampY(y){return Math.max(6,Math.min(innerHeight-40,y))}
 
-  /* ---- pill: asal kaam se sync ---- */
+  /* ---- pill: synced with the real work ---- */
   function setState(t){pillState.textContent=t}
   function addLayers(n){layersEarned=Math.min(252,layersEarned+n)}
   var pillTimer=null;
@@ -523,7 +604,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   }
   function stopPillSync(){if(pillTimer){clearInterval(pillTimer);pillTimer=null}}
 
-  /* ---- agent banana / ghumana ---- */
+  /* ---- creating / moving agents ---- */
   function makeAgent(num){
     if(agents[num])return agents[num];
     var name='Agent_'+(num<10?'0':'')+num;
@@ -538,14 +619,14 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   function place(a,x,y){a.x=x;a.y=y;a.el.style.transform='translate('+x+'px,'+y+'px)'}
   function show(a){a.visible=true;a.el.style.opacity=1}
   function hide(a){a.visible=false;a.el.style.opacity=0}
-  /* agent screen kinare se aata hai, seedha apne kaam ki jagah par */
+  /* the agent enters from a screen edge, straight to its job */
   function enterFromEdge(a,tx,ty){
     var d=[{x:tx,y:-50},{x:tx,y:innerHeight+20},{x:-60,y:ty},{x:innerWidth+20,y:ty}];
     var best=d[0],bd=1e12;
     d.forEach(function(p){var dd=Math.hypot(p.x-tx,p.y-ty);if(dd<bd){bd=dd;best=p}});
     place(a,best.x,best.y);show(a);
   }
-  /* tez aana, target par dheere rukna */
+  /* fast approach, gentle stop on target */
   function moveTo(a,x,y,ms,g){
     x=clampX(x);y=clampY(y);
     var sx=a.x,sy=a.y;
@@ -563,7 +644,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     document.body.appendChild(p);
     setTimeout(function(){p.remove()},550);
   }
-  /* kaam khatm: sabse paas wale kinare se bahar */
+  /* job done: exit through the nearest edge */
   function exitAgent(a,g){
     var d=[{x:a.x,y:-60},{x:a.x,y:innerHeight+30},{x:-70,y:a.y},{x:innerWidth+30,y:a.y}];
     var best=d[0],bd=1e12;
@@ -572,8 +653,8 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   }
   function spawn(num){var a=makeAgent(num);if(!a.counted){a.counted=true;spawned++}return a}
 
-  /* ---- kaam ke helpers ---- */
-  /* typing: cursor har akshar ke saath caret ke paas badhta hai */
+  /* ---- work helpers ---- */
+  /* typing: the cursor follows the caret letter by letter */
   function typeWithAgent(a,el,text,ms,g){
     el.innerHTML='<span class="tw"></span><span class="caret"></span>';
     var tw=el.querySelector('.tw'),caret=el.querySelector('.caret'),last=-1;
@@ -584,7 +665,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       place(a,clampX(r.right+3),clampY(r.top+4));
     },function(t){return t}).then(function(){el.textContent=text});
   }
-  /* selection box agent ke cursor ke saath banta hai, phir label pop */
+  /* the selection box is drawn by the agent cursor, then the label pops */
   function drawSelection(a,targetEl,ms,g){
     var r=rect(targetEl);
     var box=document.createElement('div');box.className='draw-box';
@@ -605,7 +686,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     el.style.opacity='1';el.classList.remove('tag-pop');void el.offsetWidth;
     el.classList.add('tag-pop');
   }
-  /* element ko drag karke jagah par rakhna, cursor kinare par chipka */
+  /* drag an element into place, cursor stuck to its edge */
   function dragPlace(a,el,dx,dy,ms,g){
     el.classList.add('in');
     el.style.transition='none';el.style.opacity='0';
@@ -635,11 +716,11 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     photoPanel.classList.remove('built');
     helloEl.textContent="Hello, I'm";nameEl.innerHTML='RAJAN<br>CHAUDHARY';
     roleEl.innerHTML=origRole;paraEl.innerHTML=origPara;
-    /* nav items agents laayenge */
+    /* agents bring in the nav items */
     $all('nav .logo,nav .live-build,nav .nav-links a,nav .avail,nav .arrow-btn').forEach(function(el){
       el.style.opacity='0';el.style.transform='translateY(-20px)';el.style.transition='none';
     });
-    /* hero ke andar ke labels/boxes baad me banege */
+    /* hero labels/boxes are built later */
     ['.hello-box','.tag.script','.tag.hero-tag','.name-sel'].forEach(function(sel){
       var el=$(sel);el.style.opacity='0';
     });
@@ -676,7 +757,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   function heroWork(g){
     var jobs=[];
 
-    /* Agent_12: PORTFOLIO outline ko upar se sweep karke reveal */
+    /* Agent_12: sweeps across the PORTFOLIO outline to reveal it */
     jobs.push((async function(){
       await sleep(150,g);
       var a=spawn(12),bg=$('.portfolio-bg');
@@ -690,7 +771,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       addLayers(14);await exitAgent(a,g);
     })());
 
-    /* Agent_01: photo panel ko neeche se drag karke upar */
+    /* Agent_01: drags the photo panel up from below */
     jobs.push((async function(){
       var a=spawn(1);
       photoPanel.style.clipPath='polygon(10.5% 0,100% 0,100% 100%,0 100%)';
@@ -708,7 +789,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agent_02: "Hello, I'm" type karta hai */
+    /* Agent_02: types "Hello, I'm" */
     jobs.push((async function(){
       await sleep(350,g);
       var a=spawn(2),wrap=$('.hello-wrap');
@@ -719,7 +800,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       addLayers(12);await exitAgent(a,g);
     })());
 
-    /* Agent_03: hello ke aas-paas selection box + label */
+    /* Agent_03: selection box + label around the hello */
     jobs.push((async function(){
       await sleep(1150,g);
       var a=spawn(3);
@@ -731,7 +812,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       clickPulse(a);await exitAgent(a,g);
     })());
 
-    /* Agent_04 + Agent_05: RAJAN CHAUDHARY block dono kinaro se kheench kar bada */
+    /* Agent_04 + Agent_05: stretch the RAJAN CHAUDHARY block from both edges */
     jobs.push((async function(){
       await sleep(1350,g);
       var aL=spawn(4),aR=spawn(5),wrap=$('.name-wrap'),nb=$('.name-block');
@@ -768,7 +849,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agent_07: subtitle type + red line sweep */
+    /* Agent_07: types the subtitle + sweeps the red line */
     jobs.push((async function(){
       await sleep(2800,g);
       var a=spawn(7);
@@ -786,7 +867,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agent_08: paragraph type */
+    /* Agent_08: types the paragraph */
     jobs.push((async function(){
       await sleep(3300,g);
       var a=spawn(8);
@@ -798,7 +879,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agent_09 + Agent_10: buttons drag karke jagah par */
+    /* Agent_09 + Agent_10: drag the buttons into place */
     jobs.push((async function(){
       await sleep(4400,g);
       $('.cta-zone').classList.add('built');
@@ -812,7 +893,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await Promise.all([exitAgent(a9,g),exitAgent(a10,g)]);
     })());
 
-    /* Agent_11: social row + mono line place */
+    /* Agent_11: places the social row + mono line */
     jobs.push((async function(){
       await sleep(5150,g);
       var a=spawn(11);
@@ -821,7 +902,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       addLayers(6);await exitAgent(a,g);
     })());
 
-    /* Agent_19: photo selection box draw */
+    /* Agent_19: draws the photo selection box */
     jobs.push((async function(){
       await sleep(2100,g);
       var a=spawn(19);
@@ -830,7 +911,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agent_20: portrait label + RAJAN label place */
+    /* Agent_20: places the portrait label + RAJAN label */
     jobs.push((async function(){
       await sleep(3100,g);
       var a=spawn(20);
@@ -846,7 +927,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       await exitAgent(a,g);
     })());
 
-    /* Agents 13-18: nav items ek-ek karke laate hain */
+    /* Agents 13-18: bring in the nav items one by one */
     var navItems=[
       {num:13,el:$('nav .logo')},
       {num:14,el:$all('nav .nav-links a')[0]},
@@ -886,7 +967,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     return Promise.all(jobs);
   }
 
-  /* ---- sections tour: agents cards place karte hain ---- */
+  /* ---- sections tour: agents place the cards ---- */
   function revealHeads(sec){
     $all('#'+sec+' .kicker,#'+sec+' h2.sec,#'+sec+' .sec-sub').forEach(function(el){el.classList.add('in')});
   }
@@ -913,7 +994,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
         await Promise.all([exitAgent(a21,g),exitAgent(a22,g)]);
       }
     }
-    /* Projects: Agent_23/24/25, har ek 2 cards */
+    /* Projects: Agent_23/24/25, two cards each */
     if(!tourCancelled){
       setState('Building projects…');
       await scrollToSec('projects',g);revealHeads('projects');
@@ -932,7 +1013,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
         await Promise.all(workers);addLayers(2);
       }
     }
-    /* Skills: Agent_26 har card par jaakar place karta hai */
+    /* Skills: Agent_26 and Agent_23 place every card */
     if(!tourCancelled){
       setState('Adding skills…');
       await scrollToSec('skills',g);revealHeads('skills');
@@ -950,7 +1031,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
         }));
       }
     }
-    /* Journey: Agent_27 timeline ke saath neeche chalta hai */
+    /* Journey: Agent_27 and Agent_24 walk down the timeline */
     if(!tourCancelled){
       setState('Writing journey…');
       await scrollToSec('journey',g);revealHeads('journey');
@@ -968,7 +1049,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
         }));
       }
     }
-    /* Contact: Agent_28 card place karta hai */
+    /* Contact: Agent_28 places the card */
     if(!tourCancelled){
       setState('Building contact…');
       await scrollToSec('contact',g);revealHeads('contact');
@@ -981,13 +1062,13 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     }
     touring=false;
     if(tourCancelled){
-      /* user ne scroll kiya — baaki sab turant dikha do */
+      /* the user scrolled — show everything else at once */
       $all('.reveal,.skill').forEach(function(el){el.classList.add('in')});
       layersEarned=236;
     }
   }
 
-  /* ---- finale: sab agents gol ring bana kar gayab ---- */
+  /* ---- finale: all agents form a ring and vanish ---- */
   async function ringFinale(g){
     setState('Finishing…');
     if(!tourCancelled){
@@ -1037,7 +1118,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     gen++;var g=gen;
     stateTimers.forEach(clearTimeout);stateTimers=[];
     tourCancelled=false;touring=false;
-    S=innerWidth<760?.45:.6;
+    S=innerWidth<760?.36:.6;
     scrollTo(0,0);
     resetStage();
     pill.style.display='flex';pillBtns.style.display='none';pillDot.style.display='';
@@ -1053,7 +1134,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
       check(g);
     }catch(e){
       if(e instanceof Cancelled)return;
-      /* kuch gadbad ho to site phir bhi poori dikhe */
+      /* if anything fails, the full site still shows */
     }
     stopPillSync();
     clearStage();
