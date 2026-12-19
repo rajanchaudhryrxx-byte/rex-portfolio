@@ -48,10 +48,10 @@ nav{position:sticky;top:0;z-index:70;height:62px;display:flex;align-items:center
 .tag{position:absolute;font-size:12px;font-weight:600;color:#fff;padding:3.5px 9px;border-radius:4px;white-space:nowrap;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .tag.script{left:calc(100% + 34px);top:26px;background:linear-gradient(90deg,#2f6bff,#7c4dff)}
 .name-wrap{position:relative;margin-top:26px;width:max-content;max-width:100%}
-.name-block{background:linear-gradient(100deg,#f63d12,#ee2c08);clip-path:polygon(0 0,88% 0,100% 38%,100% 100%,0 100%);padding:14px 64px 10px 22px;display:inline-block;box-shadow:0 24px 70px rgba(244,58,18,.28)}
-h1.name{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(96px,13.6vw,196px);line-height:.98;letter-spacing:0;color:#fff;transform:scaleX(.8);transform-origin:left center;white-space:nowrap}
-.tag.hero-tag{right:-118px;top:-30px;background:var(--blue)}
-.name-sel{position:absolute;right:46px;top:16px;width:178px;height:128px;border:1.5px solid rgba(90,140,255,.9);background:rgba(47,107,255,.13);pointer-events:none}
+.name-block{background:linear-gradient(100deg,#f63d12,#ee2c08);clip-path:polygon(0 0,90% 0,100% 26%,100% 100%,0 100%);padding:16px 58px 14px 22px;display:inline-block;box-shadow:0 24px 70px rgba(244,58,18,.28)}
+h1.name{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(76px,8.6vw,124px);line-height:.96;letter-spacing:0;color:#fff;transform:scaleX(.8);transform-origin:left center;white-space:nowrap}
+.tag.hero-tag{right:-70px;top:-30px;background:var(--blue)}
+.name-sel{position:absolute;right:34px;top:128px;width:176px;height:104px;border:1.5px solid rgba(90,140,255,.9);background:rgba(47,107,255,.13);pointer-events:none}
 .handle{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue);z-index:6}
 .role{margin-top:24px;font-size:clamp(21px,2.15vw,31px);font-weight:700;letter-spacing:-.01em}
 .role .ai{color:var(--red2);position:relative;display:inline-block;padding:1px 8px;margin-left:2px}
@@ -123,6 +123,16 @@ h1.name{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(96px,13.6
 .cursor svg{display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .cursor .clabel{position:absolute;left:17px;top:15px;background:rgba(12,12,12,.88);border:1px solid rgba(255,255,255,.16);color:#f2eee9;font-size:12px;font-weight:500;padding:2.5px 8px;border-radius:5px;white-space:nowrap}
 .cursor .clabel.script{font-family:'Caveat',cursive;font-size:19px;color:#6ea8ff;background:transparent;border:0;padding:0}
+
+
+/* agent work effects: click pulse, selection draw, label pop */
+.click-pulse{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;z-index:81;pointer-events:none;animation:clickPulse .55s ease-out forwards}
+@keyframes clickPulse{from{transform:scale(.4);opacity:.95}to{transform:scale(2.6);opacity:0}}
+.draw-box{position:fixed;width:0;height:0;border:1.5px solid rgba(90,140,255,.95);background:rgba(47,107,255,.10);z-index:79;pointer-events:none}
+.draw-box::after{content:'';position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:#fff;border:1.5px solid var(--blue)}
+.tag-pop{animation:tagPop .38s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tagPop{from{scale:.55;opacity:0}}
+@media(max-width:760px){.cursor svg{width:20px;height:20px}.cursor .clabel{font-size:10.5px;left:14px;top:12px}}
 
 /* build-in states (only when JS intro runs) */
 html.intro [data-build]{opacity:0;transform:translateY(14px)}
@@ -234,7 +244,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   .mono-line{font-size:10.5px;gap:9px;letter-spacing:.16em;flex-wrap:wrap}
   .status-pill{gap:8px;padding:10px 14px}
   .agent-dots i{width:18px;height:18px}
-  h1.name{font-size:clamp(78px,24vw,110px)}
+  h1.name{font-size:clamp(56px,15.5vw,86px)}
 }
 
 @media(max-width:760px){
@@ -273,7 +283,7 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
 
       <div class="name-wrap" data-build>
         <span class="tag hero-tag">Hero / Name — Inter Bold 96</span>
-        <div class="name-block"><h1 class="name" id="nameText">RAJAN.</h1></div>
+        <div class="name-block"><h1 class="name" id="nameText">RAJAN<br>CHAUDHARY</h1></div>
         <div class="name-sel">
           <span class="handle" style="left:-6px;top:-6px"></span><span class="handle" style="right:-6px;top:-6px"></span>
           <span class="handle" style="left:-6px;bottom:-6px"></span><span class="handle" style="right:-6px;bottom:-6px"></span>
@@ -433,7 +443,8 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   navLinks.addEventListener('click',function(){navLinks.classList.remove('open')});
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal,.skill').forEach(function(el){io.observe(el)});
+  function observeReveals(){document.querySelectorAll('.reveal,.skill').forEach(function(el){io.observe(el)})}
+  observeReveals();
 
   var pillAgents=document.getElementById('pillAgents'),pillLayers=document.getElementById('pillLayers'),
       pillState=document.getElementById('pillState'),pillDot=document.getElementById('pillDot'),
@@ -448,6 +459,9 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
   var noIntro=new URLSearchParams(location.search).has('nointro');
   var buildEls=[].slice.call(document.querySelectorAll('[data-build]'));
   var photoPanel=document.getElementById('photoPanel');
+  var helloEl=document.getElementById('helloText'),nameEl=document.getElementById('nameText');
+  var roleEl=document.querySelector('.role'),paraEl=document.querySelector('.hero-para');
+  var origRole=roleEl.innerHTML,origPara=paraEl.innerHTML;
 
   function finishPill(){
     pillAgents.textContent='Built by 28 agents';pillLayers.textContent='252 layers';
@@ -455,150 +469,611 @@ footer{max-width:1240px;margin:0 auto;padding:70px 40px 46px;display:flex;justif
     pillBtns.style.display='inline-flex';skipBtn.style.display='none';
   }
   document.getElementById('goLiveBtn').addEventListener('click',function(){pill.style.display='none'});
-  document.getElementById('replayBtn').addEventListener('click',function(){runIntro(true)});
+  document.getElementById('replayBtn').addEventListener('click',function(){runIntro()});
 
   if(reduced||noIntro){finishPill();return}
 
+  /* ================= AGENT WORK ENGINE =================
+     Har agent ko ek specific kaam milta hai. Koi random
+     waypoint nahi — cursor hamesha apne element par hota hai:
+     type karte waqt caret ke paas, drag karte waqt element ke
+     kinare par, resize karte waqt handle par. */
   var COLORS=['#22d3ee','#ffc21f','#a855f7','#ff5da2','#2ee66b','#ff7a1a','#4d8dff','#f43a12'];
-  var NAMES=['Agent_04','Agent_12','Agent_01','Agent_07','Agent_19','Agent_08','Agent_03','Agent_09','Agent_21','Agent_15'];
-  for(var n=1;n<=28;n++){var nm='Agent_'+(n<10?'0':'')+n;if(NAMES.indexOf(nm)<0)NAMES.push(nm)}
-  var cursors=[],raf=null,timers=[],touring=false,userScrolled=false;
+  var gen=0;               // cancellation token (skip/replay)
+  var agents={};           // num -> agent object
+  var spawned=0;           // kitne unique agents kaam par aaye
+  var layersEarned=0,layersShown=0;
+  var touring=false,tourCancelled=false;
+  var S=1;                 // time scale (mobile par chhota)
 
-  function makeCursors(count){
-    cursors.forEach(function(c){c.el.remove()});cursors=[];
-    for(var i=0;i<count;i++){
-      var color=COLORS[i%COLORS.length],name=NAMES[i%NAMES.length];
-      var el=document.createElement('div');el.className='cursor';
-      el.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L12.8 22.6 L9.4 15 L4.5 19 Z" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>'+
-        '<span class="clabel'+(name==='Agent_01'?' script':'')+'">'+name+'</span>';
-      document.body.appendChild(el);
-      cursors.push({el:el,x:Math.random()*innerWidth,y:Math.random()*innerHeight*.7,
-        tx:0,ty:0,sp:.012+Math.random()*.02,ph:Math.random()*6.28,delay:i*130});
-      pickTarget(cursors[i]);
-    }
-  }
-  function pickTarget(c){
-    var focus=focusPoint();
-    if(focus&&Math.random()<.55){c.tx=focus.x+(Math.random()-.5)*340;c.ty=focus.y+(Math.random()-.5)*200}
-    else{c.tx=40+Math.random()*(innerWidth-120);c.ty=80+Math.random()*(innerHeight*.78)}
-  }
-  var focusEl=null;
-  function focusPoint(){
-    if(!focusEl)return null;
-    var r=focusEl.getBoundingClientRect();
-    return{x:r.left+r.width/2,y:r.top+r.height/2};
-  }
-  var startT=0,ringMode=false;
-  function tick(t){
-    var elapsed=t-startT;
-    cursors.forEach(function(c,i){
-      if(elapsed<c.delay){c.el.style.opacity=0;return}
-      c.el.style.opacity=1;
-      if(ringMode){
-        var a=(i/cursors.length)*6.283+elapsed*.0016;
-        var cx=innerWidth*.72,cy=innerHeight*.42,R=Math.min(innerWidth,innerHeight)*.21;
-        c.tx=cx+Math.cos(a)*R;c.ty=cy+Math.sin(a)*R*.72;
-        c.x+=(c.tx-c.x)*.06;c.y+=(c.ty-c.y)*.06;
-      }else{
-        c.x+=(c.tx-c.x)*c.sp;c.y+=(c.ty-c.y)*c.sp;
-        if(Math.hypot(c.tx-c.x,c.ty-c.y)<26)pickTarget(c);
-      }
-      var bob=Math.sin(elapsed*.004+c.ph)*3;
-      c.el.style.transform='translate('+(c.x)+'px,'+(c.y+bob)+'px)';
+  function Cancelled(){}
+  function check(g){if(g!==gen)throw new Cancelled()}
+  function sleep(ms,g){return new Promise(function(res,rej){
+    setTimeout(function(){if(g!==gen)rej(new Cancelled());else res()},ms*S)})}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+  function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function easeBack(t){var c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+  function animate(ms,g,fn,ease){
+    return new Promise(function(res,rej){
+      var t0=performance.now(),dur=ms*S;
+      (function frame(now){
+        if(g!==gen){rej(new Cancelled());return}
+        var raw=Math.min(1,(now-t0)/dur);
+        fn((ease||easeInOut)(raw),raw);
+        if(raw<1)requestAnimationFrame(frame);else res();
+      })(t0);
     });
-    raf=requestAnimationFrame(tick);
   }
-  function later(fn,ms){timers.push(setTimeout(fn,ms))}
-  function typeText(el,text,dur,done){
-    var i=0,step=Math.max(24,dur/text.length);
-    el.innerHTML='<span class="caret"></span>';
-    var iv=setInterval(function(){
-      i++;el.innerHTML=text.slice(0,i).replace(/&/g,'&amp;')+'<span class="caret"></span>';
-      if(i>=text.length){clearInterval(iv);el.textContent=text;if(done)done()}
-    },step);
-    timers.push(iv);
-  }
-  function onUserScroll(){if(touring){touring=false}}
-  addEventListener('wheel',onUserScroll,{passive:true});
-  addEventListener('touchmove',onUserScroll,{passive:true});
+  function rect(el){return el.getBoundingClientRect()}
+  function clampX(x){return Math.max(6,Math.min(innerWidth-40,x))}
+  function clampY(y){return Math.max(6,Math.min(innerHeight-40,y))}
 
-  function runIntro(replay){
-    timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[];
-    if(raf)cancelAnimationFrame(raf);
-    ringMode=false;touring=false;userScrolled=false;
-    scrollTo(0,0);
+  /* ---- pill: asal kaam se sync ---- */
+  function setState(t){pillState.textContent=t}
+  function addLayers(n){layersEarned=Math.min(252,layersEarned+n)}
+  var pillTimer=null;
+  function startPillSync(){
+    stopPillSync();
+    pillTimer=setInterval(function(){
+      if(layersShown<layersEarned)layersShown=Math.min(layersEarned,layersShown+3);
+      pillAgents.textContent=spawned+' agents';
+      pillLayers.textContent=layersShown+' layers';
+      setSegs(Math.round(layersShown/252*10));
+    },50);
+  }
+  function stopPillSync(){if(pillTimer){clearInterval(pillTimer);pillTimer=null}}
+
+  /* ---- agent banana / ghumana ---- */
+  function makeAgent(num){
+    if(agents[num])return agents[num];
+    var name='Agent_'+(num<10?'0':'')+num;
+    var color=COLORS[(num-1)%COLORS.length];
+    var el=document.createElement('div');el.className='cursor';
+    el.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L12.8 22.6 L9.4 15 L4.5 19 Z" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>'+
+      '<span class="clabel'+(num===1?' script':'')+'">'+name+'</span>';
+    document.body.appendChild(el);
+    var a={num:num,el:el,x:-60,y:-60,color:color,visible:false};
+    agents[num]=a;return a;
+  }
+  function place(a,x,y){a.x=x;a.y=y;a.el.style.transform='translate('+x+'px,'+y+'px)'}
+  function show(a){a.visible=true;a.el.style.opacity=1}
+  function hide(a){a.visible=false;a.el.style.opacity=0}
+  /* agent screen kinare se aata hai, seedha apne kaam ki jagah par */
+  function enterFromEdge(a,tx,ty){
+    var d=[{x:tx,y:-50},{x:tx,y:innerHeight+20},{x:-60,y:ty},{x:innerWidth+20,y:ty}];
+    var best=d[0],bd=1e12;
+    d.forEach(function(p){var dd=Math.hypot(p.x-tx,p.y-ty);if(dd<bd){bd=dd;best=p}});
+    place(a,best.x,best.y);show(a);
+  }
+  /* tez aana, target par dheere rukna */
+  function moveTo(a,x,y,ms,g){
+    x=clampX(x);y=clampY(y);
+    var sx=a.x,sy=a.y;
+    return animate(ms,g,function(e){
+      place(a,sx+(x-sx)*e,sy+(y-sy)*e);
+    },easeOut);
+  }
+  function arrive(a,x,y,g,ms){
+    if(!a.visible)enterFromEdge(a,x,y);
+    return moveTo(a,x,y,ms||420,g).then(function(){clickPulse(a)});
+  }
+  function clickPulse(a){
+    var p=document.createElement('div');p.className='click-pulse';
+    p.style.left=a.x+'px';p.style.top=a.y+'px';p.style.borderColor=a.color;
+    document.body.appendChild(p);
+    setTimeout(function(){p.remove()},550);
+  }
+  /* kaam khatm: sabse paas wale kinare se bahar */
+  function exitAgent(a,g){
+    var d=[{x:a.x,y:-60},{x:a.x,y:innerHeight+30},{x:-70,y:a.y},{x:innerWidth+30,y:a.y}];
+    var best=d[0],bd=1e12;
+    d.forEach(function(p){var dd=Math.hypot(p.x-a.x,p.y-a.y);if(dd<bd){bd=dd;best=p}});
+    return moveTo(a,best.x,best.y,380,g).then(function(){hide(a)});
+  }
+  function spawn(num){var a=makeAgent(num);if(!a.counted){a.counted=true;spawned++}return a}
+
+  /* ---- kaam ke helpers ---- */
+  /* typing: cursor har akshar ke saath caret ke paas badhta hai */
+  function typeWithAgent(a,el,text,ms,g){
+    el.innerHTML='<span class="tw"></span><span class="caret"></span>';
+    var tw=el.querySelector('.tw'),caret=el.querySelector('.caret'),last=-1;
+    return animate(ms,g,function(e,raw){
+      var n=Math.floor(raw*text.length);
+      if(n!==last){last=n;tw.textContent=text.slice(0,n)}
+      var r=caret.getBoundingClientRect();
+      place(a,clampX(r.right+3),clampY(r.top+4));
+    },function(t){return t}).then(function(){el.textContent=text});
+  }
+  /* selection box agent ke cursor ke saath banta hai, phir label pop */
+  function drawSelection(a,targetEl,ms,g){
+    var r=rect(targetEl);
+    var box=document.createElement('div');box.className='draw-box';
+    box.style.left=r.left+'px';box.style.top=r.top+'px';
+    document.body.appendChild(box);
+    return arrive(a,r.left,r.top,g,360).then(function(){
+      return animate(ms,g,function(e){
+        var w=r.width*e,h=r.height*e;
+        box.style.width=w+'px';box.style.height=h+'px';
+        place(a,clampX(r.left+w-4),clampY(r.top+h-4));
+      },easeInOut);
+    }).then(function(){
+      clickPulse(a);
+      return sleep(120,g);
+    }).then(function(){box.remove()});
+  }
+  function popIn(el){
+    el.style.opacity='1';el.classList.remove('tag-pop');void el.offsetWidth;
+    el.classList.add('tag-pop');
+  }
+  /* element ko drag karke jagah par rakhna, cursor kinare par chipka */
+  function dragPlace(a,el,dx,dy,ms,g){
+    el.classList.add('in');
+    el.style.transition='none';el.style.opacity='0';
+    el.style.transform='translate('+dx+'px,'+dy+'px)';
+    var r=rect(el),gx=r.left+22,gy=r.top+10;
+    return arrive(a,gx,gy,g,400).then(function(){
+      el.style.opacity='1';
+      return animate(ms,g,function(e){
+        var ox=dx*(1-e),oy=dy*(1-e);
+        el.style.transform='translate('+ox+'px,'+oy+'px)';
+        var rr=rect(el);
+        place(a,clampX(rr.left+22),clampY(rr.top+10));
+      },easeBack);
+    }).then(function(){
+      el.style.transition='';el.style.transform='';el.style.opacity='';
+      clickPulse(a);
+    });
+  }
+
+  /* ================= SEQUENCE ================= */
+  function $(sel){return document.querySelector(sel)}
+  function $all(sel){return [].slice.call(document.querySelectorAll(sel))}
+
+  function resetStage(){
     document.documentElement.classList.add('intro');
     buildEls.forEach(function(el){el.classList.remove('built')});
     photoPanel.classList.remove('built');
-    pill.style.display='flex';pillBtns.style.display='none';pillDot.style.display='';
-    pillState.textContent='Building';skipBtn.style.display='block';
-    var mobile=innerWidth<760;
-    var count=mobile?12:28,total=mobile?10500:14500;
-    makeCursors(count);
-    startT=performance.now();raf=requestAnimationFrame(tick);
-
-    var hello=document.getElementById('helloText'),name=document.getElementById('nameText');
-    var steps=[
-      {t:250,fn:function(){buildEls[0].classList.add('built')}},
-      {t:450,fn:function(){var w=document.querySelector('.hello-wrap');w.classList.add('built');focusEl=w;typeText(hello,"Hello, I'm",850)}},
-      {t:1500,fn:function(){var w=document.querySelector('.name-wrap');w.classList.add('built');focusEl=w;typeText(name,'RAJAN.',950)}},
-      {t:2650,fn:function(){photoPanel.classList.add('built');focusEl=photoPanel}},
-      {t:3300,fn:function(){document.querySelector('.role').classList.add('built')}},
-      {t:3750,fn:function(){document.querySelector('.role-line').classList.add('built');document.querySelector('.hero-para').classList.add('built')}},
-      {t:4400,fn:function(){document.querySelector('.cta-zone').classList.add('built');focusEl=document.querySelector('.cta-zone')}},
-      {t:5100,fn:function(){document.querySelector('.agent01').classList.add('built');document.querySelector('.photo-sel').classList.add('built')}},
-      {t:5600,fn:function(){document.querySelector('.tag.portrait').classList.add('built');document.querySelector('.rajan-label').classList.add('built');focusEl=null}}
-    ];
-    steps.forEach(function(st){later(st.fn,st.t*(mobile?.72:1))});
-
-    /* status pill counters */
-    var t0=Date.now();
-    var counter=setInterval(function(){
-      var p=Math.min(1,(Date.now()-t0)/(total-2600));
-      var agents=Math.max(1,Math.round(1+p*27)),layers=Math.round(p*252);
-      pillAgents.textContent=agents+' agents';pillLayers.textContent=layers+' layers';
-      setSegs(Math.round(p*10));
-      pillState.textContent=p<.45?'Building':(p<.85?'Touring':'Finishing');
-      if(p>=1)clearInterval(counter);
-    },120);
-    timers.push(counter);
-
-    /* auto tour */
-    if(!mobile){
-      later(function(){
-        touring=true;
-        var stops=['about','projects','skills','contact'],i=0;
-        (function next(){
-          if(!touring||i>=stops.length)return;
-          document.getElementById(stops[i]).scrollIntoView({behavior:'smooth'});
-          i++;later(next,1150);
-        })();
-      },6200);
-      later(function(){touring=false;scrollTo({top:0,behavior:'smooth'})},11200);
-    }
-    later(function(){ringMode=true;pillState.textContent='Finishing'},total-2400);
-    later(function(){
-      cursors.forEach(function(c){c.el.style.transition='opacity .7s';c.el.style.opacity=0});
-      buildEls.forEach(function(el){el.classList.add('built')});
-      photoPanel.classList.add('built');
-      document.documentElement.classList.remove('intro');
-      finishPill();
-      later(function(){if(raf)cancelAnimationFrame(raf);cursors.forEach(function(c){c.el.remove()});cursors=[]},900);
-    },total);
+    helloEl.textContent="Hello, I'm";nameEl.innerHTML='RAJAN<br>CHAUDHARY';
+    roleEl.innerHTML=origRole;paraEl.innerHTML=origPara;
+    /* nav items agents laayenge */
+    $all('nav .logo,nav .live-build,nav .nav-links a,nav .avail,nav .arrow-btn').forEach(function(el){
+      el.style.opacity='0';el.style.transform='translateY(-20px)';el.style.transition='none';
+    });
+    /* hero ke andar ke labels/boxes baad me banege */
+    ['.hello-box','.tag.script','.tag.hero-tag','.name-sel'].forEach(function(sel){
+      var el=$(sel);el.style.opacity='0';
+    });
+    var nb=$('.name-block');nb.style.transform='';nb.style.transformOrigin='';
+    photoPanel.style.transform='';photoPanel.style.clipPath='';
+    $all('.cta-row .btn,.social-row,.mono-line').forEach(function(el){
+      el.style.opacity='0';el.style.transition='none';
+    });
+    io.disconnect();
+    $all('.reveal,.skill').forEach(function(el){
+      el.classList.remove('in');el.style.transition='';el.style.transform='';el.style.opacity='';
+    });
+    spawned=0;layersEarned=0;layersShown=0;
+    Object.keys(agents).forEach(function(k){agents[k].counted=false;hide(agents[k])});
   }
-  skipBtn.addEventListener('click',function(){
-    timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[];
-    if(raf)cancelAnimationFrame(raf);
-    cursors.forEach(function(c){c.el.remove()});cursors=[];
-    document.getElementById('helloText').textContent="Hello, I'm";
-    document.getElementById('nameText').textContent='RAJAN.';
+  function clearStage(){
+    document.documentElement.classList.remove('intro');
     buildEls.forEach(function(el){el.classList.add('built')});
     photoPanel.classList.add('built');
-    document.documentElement.classList.remove('intro');
+    helloEl.textContent="Hello, I'm";nameEl.innerHTML='RAJAN<br>CHAUDHARY';
+    roleEl.innerHTML=origRole;paraEl.innerHTML=origPara;
+    $all('nav .logo,nav .live-build,nav .nav-links a,nav .avail,nav .arrow-btn,.hello-box,.tag.script,.tag.hero-tag,.name-sel,.name-block,.cta-row .btn,.social-row,.mono-line').forEach(function(el){
+      el.style.opacity='';el.style.transform='';el.style.transition='';el.style.transformOrigin='';
+    });
+    photoPanel.style.transform='';photoPanel.style.clipPath='';
+    $all('.reveal,.skill').forEach(function(el){
+      el.style.transition='';el.style.transform='';el.style.opacity='';
+    });
+    $all('.draw-box,.click-pulse').forEach(function(el){el.remove()});
+    Object.keys(agents).forEach(function(k){hide(agents[k])});
+    observeReveals();
+  }
+
+  function heroWork(g){
+    var jobs=[];
+
+    /* Agent_12: PORTFOLIO outline ko upar se sweep karke reveal */
+    jobs.push((async function(){
+      await sleep(150,g);
+      var a=spawn(12),bg=$('.portfolio-bg');
+      bg.classList.add('built');
+      var r=rect(bg);
+      await arrive(a,Math.max(30,r.left+80),r.top+46,g,420);
+      await animate(1150,g,function(e){
+        var rr=rect(bg);
+        place(a,clampX(rr.left+80+(rr.width-160)*e),clampY(rr.top+46+Math.sin(e*9)*7));
+      },easeInOut);
+      addLayers(14);await exitAgent(a,g);
+    })());
+
+    /* Agent_01: photo panel ko neeche se drag karke upar */
+    jobs.push((async function(){
+      var a=spawn(1);
+      photoPanel.style.clipPath='polygon(10.5% 0,100% 0,100% 100%,0 100%)';
+      photoPanel.style.transform='translateY(58%)';
+      var r=rect(photoPanel);
+      await arrive(a,r.left+r.width*.42,r.top+8,g,460);
+      await animate(1500,g,function(e){
+        photoPanel.style.transform='translateY('+(58*(1-e))+'%)';
+        var rr=rect(photoPanel);
+        place(a,clampX(rr.left+rr.width*.42),clampY(rr.top+8));
+      },easeInOut);
+      photoPanel.style.transform='';photoPanel.classList.add('built');
+      clickPulse(a);addLayers(26);
+      $('.agent01').classList.add('built');
+      await exitAgent(a,g);
+    })());
+
+    /* Agent_02: "Hello, I'm" type karta hai */
+    jobs.push((async function(){
+      await sleep(350,g);
+      var a=spawn(2),wrap=$('.hello-wrap');
+      wrap.classList.add('built');
+      var r=rect(helloEl);
+      await arrive(a,r.left+4,r.top+16,g,400);
+      await typeWithAgent(a,helloEl,"Hello, I'm",900,g);
+      addLayers(12);await exitAgent(a,g);
+    })());
+
+    /* Agent_03: hello ke aas-paas selection box + label */
+    jobs.push((async function(){
+      await sleep(1150,g);
+      var a=spawn(3);
+      await drawSelection(a,$('.hello-box'),650,g);
+      $('.hello-box').style.opacity='1';
+      popIn($('.tag.script'));addLayers(6);
+      var tr=rect($('.tag.script'));
+      await moveTo(a,tr.left+tr.width/2,tr.top+tr.height/2,300,g);
+      clickPulse(a);await exitAgent(a,g);
+    })());
+
+    /* Agent_04 + Agent_05: RAJAN CHAUDHARY block dono kinaro se kheench kar bada */
+    jobs.push((async function(){
+      await sleep(1350,g);
+      var aL=spawn(4),aR=spawn(5),wrap=$('.name-wrap'),nb=$('.name-block');
+      wrap.classList.add('built');
+      nb.style.transformOrigin='left center';
+      nb.style.transform='scaleX(.3)';
+      nameEl.textContent='';
+      var r=rect(nb);
+      await Promise.all([
+        arrive(aL,r.left+6,r.top+r.height/2,g,420),
+        arrive(aR,r.right-6,r.top+r.height/2,g,420)
+      ]);
+      var full='RAJANCHAUDHARY';
+      await animate(1350,g,function(e,raw){
+        nb.style.transform='scaleX('+(.3+.7*e)+')';
+        var n=Math.max(1,Math.round(raw*full.length));
+        nameEl.innerHTML=full.slice(0,Math.min(5,n))+(n>5?'<br>'+full.slice(5,n):'');
+        var rr=rect(nb);
+        place(aL,clampX(rr.left+6),clampY(rr.top+rr.height/2+Math.sin(raw*20)*2));
+        place(aR,clampX(rr.right-6),clampY(rr.top+rr.height/2+Math.cos(raw*20)*2));
+      },easeInOut);
+      nb.style.transform='';nameEl.innerHTML='RAJAN<br>CHAUDHARY';
+      clickPulse(aL);clickPulse(aR);addLayers(30);
+      await Promise.all([exitAgent(aL,g),exitAgent(aR,g)]);
+    })());
+
+    /* Agent_06: name selection box + hero label */
+    jobs.push((async function(){
+      await sleep(2900,g);
+      var a=spawn(6);
+      await drawSelection(a,$('.name-sel'),600,g);
+      $('.name-sel').style.opacity='1';
+      popIn($('.tag.hero-tag'));addLayers(6);
+      await exitAgent(a,g);
+    })());
+
+    /* Agent_07: subtitle type + red line sweep */
+    jobs.push((async function(){
+      await sleep(2800,g);
+      var a=spawn(7);
+      roleEl.classList.add('built');
+      var r=rect(roleEl);
+      await arrive(a,r.left+4,r.top+8,g,400);
+      await typeWithAgent(a,roleEl,'Cyber Security Student & AI Creator',1050,g);
+      roleEl.innerHTML=origRole;addLayers(12);
+      var line=$('.role-line');line.classList.add('built');
+      var lr=rect(line);
+      await moveTo(a,lr.left,lr.top+2,260,g);
+      await animate(320,g,function(e){
+        var rr=rect(line);place(a,clampX(rr.left+rr.width*e),clampY(rr.top+2));
+      },easeInOut);
+      await exitAgent(a,g);
+    })());
+
+    /* Agent_08: paragraph type */
+    jobs.push((async function(){
+      await sleep(3300,g);
+      var a=spawn(8);
+      paraEl.classList.add('built');
+      var r=rect(paraEl);
+      await arrive(a,r.left+4,r.top+8,g,400);
+      await typeWithAgent(a,paraEl,'Building secure systems, intelligent tools and digital experiences — one line of code at a time.',1450,g);
+      paraEl.innerHTML=origPara;addLayers(14);
+      await exitAgent(a,g);
+    })());
+
+    /* Agent_09 + Agent_10: buttons drag karke jagah par */
+    jobs.push((async function(){
+      await sleep(4400,g);
+      $('.cta-zone').classList.add('built');
+      var btns=$all('.cta-row .btn');
+      var a9=spawn(9),a10=spawn(10);
+      await Promise.all([
+        dragPlace(a9,btns[0],-80,52,720,g),
+        (async function(){await sleep(260,g);await dragPlace(a10,btns[1],70,58,720,g)})()
+      ]);
+      addLayers(14);
+      await Promise.all([exitAgent(a9,g),exitAgent(a10,g)]);
+    })());
+
+    /* Agent_11: social row + mono line place */
+    jobs.push((async function(){
+      await sleep(5150,g);
+      var a=spawn(11);
+      await dragPlace(a,$('.social-row'),0,44,620,g);
+      await dragPlace(a,$('.mono-line'),0,36,520,g);
+      addLayers(6);await exitAgent(a,g);
+    })());
+
+    /* Agent_19: photo selection box draw */
+    jobs.push((async function(){
+      await sleep(2100,g);
+      var a=spawn(19);
+      await drawSelection(a,$('.photo-sel'),850,g);
+      $('.photo-sel').classList.add('built');addLayers(8);
+      await exitAgent(a,g);
+    })());
+
+    /* Agent_20: portrait label + RAJAN label place */
+    jobs.push((async function(){
+      await sleep(3100,g);
+      var a=spawn(20);
+      var tag=$('.tag.portrait');
+      tag.classList.add('built');popIn(tag);
+      var tr=rect(tag);
+      await arrive(a,tr.left+tr.width/2,tr.top+tr.height/2,g,420);
+      clickPulse(a);
+      var lab=$('.rajan-label');lab.classList.add('built');popIn(lab);
+      var lr=rect(lab);
+      await moveTo(a,lr.left+lr.width/2,lr.top+lr.height/2,480,g);
+      clickPulse(a);addLayers(6);
+      await exitAgent(a,g);
+    })());
+
+    /* Agents 13-18: nav items ek-ek karke laate hain */
+    var navItems=[
+      {num:13,el:$('nav .logo')},
+      {num:14,el:$all('nav .nav-links a')[0]},
+      {num:15,el:$all('nav .nav-links a')[1]},
+      {num:16,el:$all('nav .nav-links a')[2]},
+      {num:17,el:$all('nav .nav-links a')[3]},
+      {num:18,el:$('nav .avail')}
+    ];
+    navItems.forEach(function(item,i){
+      jobs.push((async function(){
+        await sleep(550+i*210,g);
+        var a=spawn(item.num),el=item.el;
+        if(!el||getComputedStyle(el).display==='none'){addLayers(3);return}
+        var r=rect(el);
+        await arrive(a,r.left+r.width/2,r.top+4,g,400);
+        el.style.transition='none';
+        await animate(460,g,function(e){
+          el.style.opacity=String(e);
+          el.style.transform='translateY('+(-20*(1-e))+'px)';
+          var rr=rect(el);
+          place(a,clampX(rr.left+rr.width/2),clampY(rr.top+4));
+        },easeBack);
+        el.style.opacity='';el.style.transform='';el.style.transition='';
+        clickPulse(a);addLayers(3);
+        if(item.num===13){
+          var lb=$('nav .live-build');
+          lb.style.opacity='1';lb.style.transform='';lb.style.transition='';
+        }
+        if(item.num===18){
+          var ab=$('nav .arrow-btn');
+          ab.style.opacity='1';ab.style.transform='';ab.style.transition='';
+        }
+        await exitAgent(a,g);
+      })());
+    });
+
+    return Promise.all(jobs);
+  }
+
+  /* ---- sections tour: agents cards place karte hain ---- */
+  function revealHeads(sec){
+    $all('#'+sec+' .kicker,#'+sec+' h2.sec,#'+sec+' .sec-sub').forEach(function(el){el.classList.add('in')});
+  }
+  async function scrollToSec(id,g){
+    touring=true;
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    await sleep(600,g);
+  }
+  async function sectionWork(g){
+    /* About: Agent_21 card, Agent_22 tracks */
+    if(!tourCancelled){
+      setState('Building about…');
+      await scrollToSec('about',g);revealHeads('about');
+      if(!tourCancelled){
+        var a21=spawn(21),a22=spawn(22);
+        await Promise.all([
+          dragPlace(a21,$('#about .card'),-70,50,680,g),
+          (async function(){
+            var tracks=$all('#about .track');
+            for(var i=0;i<tracks.length;i++)await dragPlace(a22,tracks[i],70,44,500,g);
+          })()
+        ]);
+        addLayers(12);
+        await Promise.all([exitAgent(a21,g),exitAgent(a22,g)]);
+      }
+    }
+    /* Projects: Agent_23/24/25, har ek 2 cards */
+    if(!tourCancelled){
+      setState('Building projects…');
+      await scrollToSec('projects',g);revealHeads('projects');
+      if(!tourCancelled){
+        var cards=$all('#projects .proj');
+        var workers=[23,24,25].map(function(num,w){
+          return (async function(){
+            var a=spawn(num);
+            for(var i=w*2;i<Math.min(w*2+2,cards.length);i++){
+              await dragPlace(a,cards[i],i%2?64:-64,54,600,g);
+              addLayers(3);
+            }
+            await exitAgent(a,g);
+          })();
+        });
+        await Promise.all(workers);addLayers(2);
+      }
+    }
+    /* Skills: Agent_26 har card par jaakar place karta hai */
+    if(!tourCancelled){
+      setState('Adding skills…');
+      await scrollToSec('skills',g);revealHeads('skills');
+      if(!tourCancelled){
+        var skills=$all('#skills .skill');
+        await Promise.all([26,23].map(function(num,w){
+          return (async function(){
+            var a=spawn(num);
+            for(var i=w*4;i<Math.min(w*4+4,skills.length);i++){
+              await dragPlace(a,skills[i],0,40,400,g);
+              addLayers(2);
+            }
+            await exitAgent(a,g);
+          })();
+        }));
+      }
+    }
+    /* Journey: Agent_27 timeline ke saath neeche chalta hai */
+    if(!tourCancelled){
+      setState('Writing journey…');
+      await scrollToSec('journey',g);revealHeads('journey');
+      if(!tourCancelled){
+        var items=$all('#journey .tl-item');
+        await Promise.all([27,24].map(function(num,w){
+          return (async function(){
+            var a=spawn(num);
+            for(var j=w;j<items.length;j+=2){
+              await dragPlace(a,items[j],56,30,460,g);
+              addLayers(2);
+            }
+            await exitAgent(a,g);
+          })();
+        }));
+      }
+    }
+    /* Contact: Agent_28 card place karta hai */
+    if(!tourCancelled){
+      setState('Building contact…');
+      await scrollToSec('contact',g);revealHeads('contact');
+      if(!tourCancelled){
+        var a28=spawn(28);
+        await dragPlace(a28,$('#contact .contact-card'),0,64,720,g);
+        addLayers(12);
+        await exitAgent(a28,g);
+      }
+    }
+    touring=false;
+    if(tourCancelled){
+      /* user ne scroll kiya — baaki sab turant dikha do */
+      $all('.reveal,.skill').forEach(function(el){el.classList.add('in')});
+      layersEarned=236;
+    }
+  }
+
+  /* ---- finale: sab agents gol ring bana kar gayab ---- */
+  async function ringFinale(g){
+    setState('Finishing…');
+    if(!tourCancelled){
+      scrollTo({top:0,behavior:'smooth'});
+      await sleep(600,g);
+    }
+    var list=[];
+    for(var n=1;n<=28;n++){var a=spawn(n);list.push(a)}
+    var cx=innerWidth*.68,cy=innerHeight*.42;
+    var R=Math.min(innerWidth,innerHeight)*.2;
+    list.forEach(function(a,i){
+      var ang=(i/list.length)*6.283;
+      if(!a.visible)enterFromEdge(a,cx+Math.cos(ang)*R,cy+Math.sin(ang)*R*.72);
+      show(a);
+    });
+    await animate(650,g,function(e){
+      list.forEach(function(a,i){
+        var ang=(i/list.length)*6.283;
+        var tx=cx+Math.cos(ang)*R,ty=cy+Math.sin(ang)*R*.72;
+        place(a,a.x+(tx-a.x)*.14,a.y+(ty-a.y)*.14);
+      });
+    },easeOut);
+    addLayers(16);
+    await animate(900,g,function(e,raw){
+      list.forEach(function(a,i){
+        var ang=(i/list.length)*6.283+raw*2.4;
+        place(a,cx+Math.cos(ang)*R,cy+Math.sin(ang)*R*.72);
+        a.el.style.opacity=String(raw<.65?1:1-(raw-.65)/.35);
+      });
+    },function(t){return t});
+    list.forEach(function(a){hide(a);a.el.style.opacity=0});
+  }
+
+  var stateTimers=[];
+  function scheduleStates(g){
+    var plan=[
+      [0,'Placing photo…'],[900,'Typing hero…'],[1900,'Resizing name…'],
+      [3000,'Typing subtitle…'],[3900,'Writing intro…'],[4800,'Placing buttons…'],
+      [5800,'Finishing hero…']
+    ];
+    plan.forEach(function(p){
+      stateTimers.push(setTimeout(function(){if(g===gen)setState(p[1])},p[0]*S));
+    });
+  }
+
+  async function runIntro(){
+    gen++;var g=gen;
+    stateTimers.forEach(clearTimeout);stateTimers=[];
+    tourCancelled=false;touring=false;
+    S=innerWidth<760?.45:.6;
+    scrollTo(0,0);
+    resetStage();
+    pill.style.display='flex';pillBtns.style.display='none';pillDot.style.display='';
+    skipBtn.style.display='block';
+    pillAgents.textContent='0 agents';pillLayers.textContent='0 layers';setSegs(0);
+    startPillSync();scheduleStates(g);
+    try{
+      await heroWork(g);
+      check(g);
+      await sectionWork(g);
+      check(g);
+      await ringFinale(g);
+      check(g);
+    }catch(e){
+      if(e instanceof Cancelled)return;
+      /* kuch gadbad ho to site phir bhi poori dikhe */
+    }
+    stopPillSync();
+    clearStage();
+    layersShown=252;finishPill();
+  }
+
+  addEventListener('wheel',function(){if(touring)tourCancelled=true},{passive:true});
+  addEventListener('touchmove',function(){if(touring)tourCancelled=true},{passive:true});
+
+  skipBtn.addEventListener('click',function(){
+    gen++;stateTimers.forEach(clearTimeout);stateTimers=[];
+    stopPillSync();touring=false;
+    clearStage();
+    $all('.reveal,.skill').forEach(function(el){el.classList.add('in')});
     scrollTo(0,0);finishPill();
   });
-  runIntro(false);
+
+  runIntro();
 })();
+
 </script>
 </body>
 </html>
